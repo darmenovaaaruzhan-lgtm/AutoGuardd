@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AutoGuard — автосервис</title>
+<meta name="description" content="AutoGuard: жөндеу құны қорғалған автосервис. Мәртебе, құн және аудит журналы бір қолданбада.">
+<meta name="theme-color" content="#060a1f">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#060a1f;--c:#0f1636;--c2:#16204a;--ln:#28336b;--tx:#f1f3ff;--mu:#b4bde3;--bl:#6fb6ff;--ok:#4fe092;--er:#ff9a9a;--wa:#f5b942;color-scheme:dark;box-sizing:border-box}
+*,*:before,*:after{box-sizing:inherit;margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1{font-size:28px;line-height:1.2}h2{font-size:21px;margin:26px 0 12px}h3{font-size:17px}p,small{color:var(--mu)}small{font-size:14px}a{color:inherit}
+:focus-visible{outline:3px solid var(--bl);outline-offset:2px}button,input,select{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:rgba(6,10,31,.94);border-bottom:1px solid var(--ln)}
+.logo{display:flex;gap:8px;align-items:center;font-weight:700;font-size:19px;text-decoration:none}
+main{max-width:640px;margin:0 auto;padding:16px}[hidden]{display:none!important}
+.card{background:var(--c);border:1px solid var(--ln);border-radius:16px;padding:16px;margin-bottom:12px}
+.btn{min-height:46px;padding:0 20px;border:0;border-radius:14px;background:linear-gradient(90deg,#0a67d6,#2a4fe0);color:#fff;font-weight:600;cursor:pointer}
+.btn.o{background:none;border:1px solid var(--ln)}.btn.sm{min-height:40px;padding:0 14px;font-size:15px}.btn.w{width:100%}.btn:disabled{opacity:.6;cursor:wait}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.hero{background:radial-gradient(circle at 90% 0,rgba(214,63,160,.3),transparent 55%),var(--c);padding:22px}.hero p{margin-top:10px}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:1fr 1fr}
+.scroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.scroll .card{flex:0 0 70%;scroll-snap-align:start;margin:0}
+.big{font-size:34px;font-weight:700;color:var(--bl)}
+.price{display:block;margin-top:8px;color:var(--bl);font-weight:700}
+.chip{display:inline-block;padding:3px 12px;border-radius:12px;font-size:14px;background:var(--c2);color:var(--bl);white-space:nowrap}.chip.s3{background:#12342a;color:var(--ok)}.chip.s2{background:#3a3010;color:var(--wa)}
+.rh{display:flex;justify-content:space-between;gap:10px;align-items:start;margin-bottom:6px}
+.bar{height:6px;border-radius:3px;background:var(--c2);margin:10px 0;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#1a8cff,#d63fa0)}
+.rf{display:flex;gap:8px;align-items:center;margin-top:8px}.rf input,.rf select{flex:1;min-width:0}
+input,select{width:100%;min-height:46px;background:#0a0f28;border:1px solid var(--ln);border-radius:12px;padding:0 14px}
+input[aria-invalid]{border-color:var(--er)}input[type=checkbox]{width:22px;min-height:22px;accent-color:#1a8cff;flex:none}
+label{display:block;font-size:15px;color:var(--mu);margin:12px 0 5px}.chk{display:flex;gap:10px;align-items:center}
+.msg{min-height:22px;margin:10px 0;font-size:15px}.msg.e{color:var(--er)}.msg.g{color:var(--ok)}
+.perm{border-left:4px solid #1a8cff;background:#0f1a3d;border-radius:8px;padding:12px 14px;margin-bottom:14px;color:var(--tx)}
+.lock{text-align:center;padding:34px 18px}.lock p{margin:8px 0 16px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:#0a0f2a;border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar a{flex:1;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;text-decoration:none;color:var(--mu)}
+.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.tabbar a[aria-current]{color:var(--bl);font-weight:700}
+.av{width:38px;height:38px;border-radius:50%;border:2px solid var(--bl);background:var(--c2);font-weight:700;cursor:pointer}
+#log{display:flex;flex-direction:column;gap:10px;min-height:46dvh}.m{max-width:88%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}.m.a{background:var(--c2);align-self:flex-start}.m.u{background:#0a67d6;align-self:flex-end}
+#cf{position:sticky;bottom:calc(68px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;background:var(--bg);padding:10px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:10px 0}.chips button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--ln);background:var(--c2);cursor:pointer}
+dialog{margin:auto auto 0;width:100%;max-width:460px;max-height:94dvh;overflow-y:auto;border:1px solid var(--ln);border-radius:22px 22px 0 0;background:var(--c);color:var(--tx);padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+dialog::backdrop{background:rgba(2,4,14,.8)}@media(min-width:600px){dialog{margin:auto;border-radius:22px}}
+.tabs{display:flex;gap:6px;background:#0a0f28;border-radius:14px;padding:4px;margin:14px 0 4px}.tabs button{flex:1;min-height:42px;border:0;border-radius:11px;background:none;color:var(--mu);font-weight:600;cursor:pointer}.tabs button[aria-pressed=true]{background:#0a67d6;color:#fff}
+.pw{position:relative}.pw input{padding-right:96px}.pw button{position:absolute;right:6px;top:6px;min-height:34px;padding:0 12px;border:0;border-radius:9px;background:var(--c2);cursor:pointer}
+.mt{height:5px;border-radius:3px;background:var(--c2);margin-top:8px;overflow:hidden}.mt i{display:block;height:100%;width:0;transition:width .2s}
+.lk{background:none;border:0;color:var(--bl);text-decoration:underline;cursor:pointer;min-height:40px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:20;max-width:420px;margin:auto;padding:12px 16px;border-radius:14px;background:#1b2760;border:1px solid var(--ln);display:none}
+#toast.g{border-color:var(--ok)}#toast.e{border-color:var(--er)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><a class="logo" href="#home"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l20 20" stroke="#d63fa0"/><path d="M23 3L3 23" stroke="#1a8cff"/></svg>AutoGuard</a><span id="hb"></span></header>
+<main>
+<section class="view" id="v-home">
+ <div class="card hero"><h1>Жөндеу құны қорғауда</h1><p>Келісілген құнды тек менеджер өзгертеді, әр өзгеріс аудит журналына жазылады.</p>
+ <div class="row"><button class="btn" data-a="reg">Тіркелу</button><button class="btn o" data-a="login">Кіру</button><button class="btn o inst" data-a="inst" hidden>Орнату</button></div></div>
+ <div class="grid g2"><div class="card"><h3>Ашықтық</h3><small>Мәртебе мен құнды кез келген уақытта көресіз.</small></div><div class="card"><h3>Рөлдер</h3><small>Механик мәртебені, менеджер құнды өзгертеді.</small></div></div>
+ <div class="card"><h3>Сенім</h3><small>Құнның әр өзгерісі: кім, қашан, бұрынғы және жаңа мән журналда сақталады.</small></div>
+ <h2>Тегін диагностика</h2>
+ <div class="scroll"><div class="card"><span class="big">05</span><br><small>Желтоқсан</small><h3>Жүріс бөлігі</h3></div><div class="card"><span class="big">12</span><br><small>Желтоқсан</small><h3>Тежегіш жүйесі</h3></div><div class="card"><span class="big">19</span><br><small>Желтоқсан</small><h3>Аккумулятор, май</h3></div><div class="card"><span class="big">26</span><br><small>Желтоқсан</small><h3>Компьютерлік диагностика</h3></div></div>
+ <h2>Байланыс</h2>
+ <div class="card"><p>Алматы қ., Рыскұлов даңғылы 100</p><p><a href="tel:+77273000000">+7 727 300 00 00</a> · <a href="mailto:info@autoguard.kz">info@autoguard.kz</a></p><small>Дүйсенбі–Жұма 09:00–19:00, Сенбі 10:00–16:00</small></div>
+ <form class="card" id="sf"><h3>Акциялар туралы хабардар болыңыз</h3><label for="mail">E-mail</label><input id="mail" type="email" autocomplete="email" inputmode="email" placeholder="name@mail.kz" required><div class="msg" id="sm" role="status"></div><button class="btn w">Жазылу</button></form>
+ <small>11 топ · Деректер қоры және қауіпсіздік © 2026</small>
+</section>
+<section class="view" id="v-services" hidden><h2 style="margin-top:6px">Қызметтер</h2><p>Бағалар жөндеуге дейін келісіледі және кейін өзгермейді.</p><div id="svc" style="margin-top:14px"></div></section>
+<section class="view" id="v-repairs" hidden></section>
+<section class="view" id="v-ai" hidden><h2 style="margin-top:6px">ИИ көмекші</h2>
+ <div class="chips"><button data-q="Қызметтердің бағасы қанша?">Бағалар</button><button data-q="Жұмыс уақытыңыз қандай?">Уақыты</button><button data-q="Менің жөндеуім қандай күйде?">Менің жөндеуім</button><button data-q="Подвеска стучит, что делать?">Подвеска стучит</button></div>
+ <div id="log" aria-live="polite"></div>
+ <form id="cf"><input id="cin" aria-label="Сұрақ" placeholder="Сұрағыңызды жазыңыз…" maxlength="500" autocomplete="off" enterkeyhint="send"><button class="btn">Жіберу</button></form></section>
+<section class="view" id="v-me" hidden></section>
+</main>
+<nav class="tabbar" aria-label="Негізгі мәзір">
+<a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Басты</a>
+<a href="#services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 005 5l-9 9a2.1 2.1 0 01-3-3l9-9a4 4 0 01-2-2z"/></svg>Қызмет</a>
+<a href="#repairs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Жөндеу</a>
+<a href="#ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>ИИ</a>
+<a href="#me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg>Профиль</a></nav>
+<div id="toast" role="status"></div>
+<dialog id="auth" aria-labelledby="at"><form id="af" novalidate>
+<div class="rh"><h2 id="at" style="margin:0"></h2><button type="button" class="btn o sm" data-a="close" aria-label="Жабу">✕</button></div>
+<div class="tabs" id="tabs"><button type="button" data-m="login">Кіру</button><button type="button" data-m="reg">Тіркелу</button></div>
+<div class="g" data-m="reg"><label for="nm">Аты-жөні</label><input id="nm" autocomplete="name" placeholder="Асқар Нұрланов"></div>
+<div class="g" data-m="login reg forgot"><label for="em">E-mail</label><input id="em" type="email" autocomplete="username" inputmode="email" placeholder="name@mail.kz"></div>
+<div class="g" data-m="reg forgot"><label for="ph">Телефон</label><input id="ph" type="tel" autocomplete="tel" placeholder="+7 701 000 00 00"></div>
+<div class="g" data-m="login reg forgot"><label for="pw" id="pwl">Пароль</label><div class="pw"><input id="pw" type="password" autocomplete="current-password"><button type="button" data-a="eye" data-t="pw">Көрсету</button></div><div class="mt" id="mt" hidden><i></i></div><small id="mx"></small></div>
+<div class="g" data-m="reg forgot"><label for="pw2">Парольді қайталаңыз</label><div class="pw"><input id="pw2" type="password" autocomplete="new-password"><button type="button" data-a="eye" data-t="pw2">Көрсету</button></div></div>
+<label class="chk g" data-m="login"><input type="checkbox" id="rem">Мені 14 күн есте сақта</label>
+<label class="chk g" data-m="reg"><input type="checkbox" id="tm">Деректерімді өңдеуге келісемін</label>
+<div class="msg" id="am" role="alert"></div>
+<button class="btn w" id="go"></button>
+<div style="text-align:center;margin-top:8px"><button type="button" class="lk g" data-m="login" data-a="forgot">Парольді ұмыттыңыз ба?</button><button type="button" class="lk g" data-m="forgot" data-a="login">← Кіруге оралу</button></div>
+<div class="g" data-m="login" style="margin-top:8px;border-top:1px solid var(--ln);padding-top:10px"><small>Демо аккаунттар:</small><div class="chips"><button type="button" data-d="0">Клиент</button><button type="button" data-d="1">Механик</button><button type="button" data-d="2">Менеджер</button></div></div>
+</form></dialog>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const API=window.AG_API||'',TK='ag_tok',RN={client:'Клиент',mechanic:'Механик',manager:'Менеджер'},ST=['қабылданды','жұмыста','дайын','берілді'],TABS=['home','services','repairs','ai','me'];
+const PERM={client:'Сіз өз көліктеріңіздің жөндеуін көре аласыз. Өзгерту құқығыңыз жоқ.',mechanic:'Сіз жұмыс мәртебесін өзгерте аласыз. Құнды өзгертуге тыйым салынған.',manager:'Сіз жөндеу құнын өзгерте аласыз, әр өзгеріс аудит журналына жазылады. Мәртебені өзгертуге тыйым салынған.'};
+const DEMO=[['client@autoguard.kz','Klient#2026'],['mechanic@autoguard.kz','Mech#2026'],['manager@autoguard.kz','Mgr#2026']];
+const SV=[['Компьютерлік диагностика','Қозғалтқыш пен электроника қателерін оқу.','8 000'],['Май және сүзгіштер','Май, май және ауа сүзгісін ауыстыру.','18 500'],['Тежегіш жүйесі','Тақтайшалар мен дискілерді ауыстыру.','25 000'],['Жүріс бөлігі','Тіреулер, рычагтар, шарнирлер.','45 000'],['Беріліс қорабы','Автомат және механика қорабын жөндеу.','120 000'],['Кондиционер','Толтыру, ағуды табу және жөндеу.','25 000']];
+const LBL={login:'Кіру',reg:'Тіркелу',forgot:'Парольді жаңарту'},TT={login:'Жүйеге кіру',reg:'Жаңа аккаунт',forgot:'Парольді қалпына келтіру'};
+const fmt=n=>Number(n).toLocaleString('ru-RU')+' ₸',mailOk=v=>/^\S+@\S+\.\S+$/.test(v),phOk=v=>/^\+?[0-9\s()-]{10,18}$/.test(v);
+const pwErr=p=>p.length<8?'Пароль кемінде 8 таңбадан тұруы керек':!/[A-Za-zА-Яа-яӘәҒғҚқҢңӨөҰұҮүҺһІі]/.test(p)||!/\d/.test(p)?'Парольде әріп те, сан да болуы керек':'';
+const showInst=()=>$$('.inst').forEach(x=>x.hidden=!dp);
+let U=null,REP=[],AUD=[],mode='login',booting=true,dp=null;const CH=[];
+const tok=()=>localStorage.getItem(TK)||sessionStorage.getItem(TK),clr=()=>{localStorage.removeItem(TK);sessionStorage.removeItem(TK)};
+let tt;function toast(t,k){const e=$('#toast');e.textContent=t;e.className=k||'';e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',3500)}
+async function api(p,m,b){const h={'Content-Type':'application/json'},t=tok();if(t)h.Authorization='Bearer '+t;let r;
+ try{r=await fetch(API+'/api/'+p,{method:m||'GET',headers:h,body:b?JSON.stringify(b):undefined})}catch(e){throw new Error('Серверге қосыла алмадық. Интернетті тексеріңіз.')}
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok){if(r.status===401&&t){clr();U=null;if(!booting){paint();toast('Сессия аяқталды, қайта кіріңіз','e');openAuth('login')}}const e=new Error(j.error||'Қате орын алды');e.status=r.status;throw e}return j}
+// навигация
+function route(){let h=location.hash.slice(1);if(!TABS.includes(h))h='home';$$('.view').forEach(v=>v.hidden=v.id!=='v-'+h);$$('.tabbar a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0);if(h==='ai')setTimeout(()=>$('#cin').focus({preventScroll:true}),50)}
+addEventListener('hashchange',route);
+// авторизация
+function setMode(m){mode=m;$('#at').textContent=TT[m];$('#go').textContent=LBL[m];$('#tabs').style.display=m==='forgot'?'none':'flex';$$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+ $$('#af .g').forEach(g=>g.hidden=!g.dataset.m.split(' ').includes(m));$('#pwl').textContent=m==='forgot'?'Жаңа пароль':'Пароль';$('#pw').autocomplete=m==='login'?'current-password':'new-password';
+ $('#mt').hidden=m==='login';$('#am').textContent='';$$('#af [aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));meter()}
+function openAuth(m){setMode(m);$('#pw').value=$('#pw2').value='';if(!$('#auth').open)$('#auth').showModal();setTimeout(()=>$(m==='reg'?'#nm':'#em').focus(),40)}
+function meter(){const v=$('#pw').value;let n=(v.length>=8)+(/[a-zа-я]/i.test(v)&&/[A-ZА-Я]/.test(v))+/\d/.test(v)+/[^\w\s]/.test(v)+(v.length>=12);const k=v?Math.max(n,1):0,i=$('#mt i');i.style.width=k*20+'%';i.style.background=k<=2?'#ff6b6b':k==3?'#f5b942':'#35d07f';$('#mx').textContent=mode==='login'||!v?'':k<=2?'Әлсіз пароль':k==3?'Орташа пароль':'Күшті пароль'}
+$('#pw').oninput=meter;
+$('#af').onsubmit=async e=>{e.preventDefault();const b=$('#go');if(b.disabled)return;const A=$('#am'),v=id=>$('#'+id).value.trim(),em=v('em').toLowerCase(),pw=$('#pw').value;
+ const bad=(id,t)=>{A.textContent=t;A.className='msg e';const f=$('#'+id);f.setAttribute('aria-invalid','true');f.focus()};
+ $$('#af [aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));A.textContent='';let p,body;
+ if(!mailOk(em))return bad('em','E-mail дұрыс емес. Мысалы: name@mail.kz');
+ if(mode==='login'){if(!pw)return bad('pw','Парольді енгізіңіз');p='login';body={email:em,password:pw,remember:$('#rem').checked}}
+ else{const pe=pwErr(pw);if(pe)return bad('pw',pe);if(pw!==$('#pw2').value)return bad('pw2','Парольдер сәйкес келмейді');const ph=v('ph');if(!phOk(ph))return bad('ph','Телефон нөмірі дұрыс емес. Мысалы: +7 701 000 00 00');
+  if(mode==='reg'){const nm=v('nm');if(nm.length<3)return bad('nm','Аты-жөніңізді толық енгізіңіз');if(!$('#tm').checked)return bad('tm','Деректерді өңдеуге келісім беріңіз');p='register';body={name:nm,email:em,phone:ph,password:pw}}else{p='reset';body={email:em,phone:ph,password:pw}}}
+ const md=mode,keep=md==='reg'||$('#rem').checked;b.disabled=true;b.textContent='Күте тұрыңыз…';
+ try{const r=await api(p,'POST',body);
+  if(md==='forgot'){setMode('login');$('#em').value=em;A.textContent='Пароль жаңартылды. Жаңа парольмен кіріңіз.';A.className='msg g'}
+  else{clr();(keep?localStorage:sessionStorage).setItem(TK,r.token);$('#auth').close();$('#pw').value=$('#pw2').value='';await boot();toast('Қош келдіңіз, '+U.name+'!','g');location.hash='#repairs'}}
+ catch(x){A.textContent=x.message;A.className='msg e'}
+ b.disabled=false;b.textContent=LBL[mode]};
+async function load(){REP=(await api('repairs')).repairs;AUD=U.role==='manager'?(await api('audit')).audit:[]}
+async function boot(){booting=true;U=null;if(tok()){try{const r=await api('me');U=r.user;U.exp=r.exp;await load()}catch(e){}}booting=false;paint()}
+function logout(){clr();U=null;REP=[];AUD=[];paint();toast('Жүйеден шықтыңыз');location.hash='#home'}
+// экрандар
+const lock=(t,x)=>`<div class="card lock"><h2 style="margin-top:0">${t}</h2><p>${x}</p><button class="btn" data-a="login">Кіру</button> <button class="btn o" data-a="reg">Тіркелу</button></div>`;
+function paint(){$('#hb').innerHTML=U?`<button class="av" data-a="me" aria-label="Профиль">${E(U.name[0])}</button>`:'<button class="btn sm" data-a="login">Кіру</button>';
+ const R=$('#v-repairs'),M=$('#v-me');
+ if(!U){R.innerHTML='<h2 style="margin-top:6px">Жөндеулер</h2>'+lock('Кіру қажет','Жөндеу жұмыстары мен құнды көру үшін жүйеге кіріңіз.');
+  M.innerHTML='<h2 style="margin-top:6px">Профиль</h2>'+lock('Қош келдіңіз','Аккаунтқа кіріңіз немесе жаңасын жасаңыз.')+'<button class="btn o w inst" data-a="inst" hidden>Қолданбаны орнату</button>';showInst();return}
+ const rl=U.role;
+ R.innerHTML=`<div class="rh" style="margin-top:6px"><h2 style="margin:0">Жөндеулер</h2><button class="btn o sm" data-a="refresh">Жаңарту</button></div><div class="perm">${E(U.name)} · <b>${RN[rl]}</b><br><small style="color:var(--mu)">${PERM[rl]}</small></div>`+
+ (REP.length?REP.map(r=>{const i=ST.indexOf(r.status),w="";
+  const act=rl==='mechanic'?`<div class="rf">${w}<select id="s${r.id}" aria-label="Мәртебе">${ST.map(x=>`<option${x===r.status?' selected':''}>${x}</option>`).join('')}</select><button class="btn sm" data-a="st" data-id="${r.id}">Сақтау</button></div>`:'';
+  const cost=rl==='manager'?`<div class="rf"><input id="c${r.id}" aria-label="Құн" type="number" inputmode="numeric" min="0" value="${r.cost}"><button class="btn sm" data-a="cost" data-id="${r.id}">Сақтау</button></div>`:`<b style="font-size:20px">${fmt(r.cost)}</b>`;
+  return `<article class="card"><div class="rh"><h3>№${r.id} · ${E(r.car)}</h3><span class="chip s${i}">${r.status}</span></div><p>${E(r.work)}</p>${rl!=='client'?`<small>${E(r.client)}</small>`:''}<div class="bar"><i style="width:${(i+1)*25}%"></i></div>${act}${cost}</article>`}).join(''):'<div class="card"><p>Әзірге жөндеу жұмысы жоқ.</p></div>')+
+ (rl==='manager'?'<h2>Аудит журналы</h2>'+(AUD.length?AUD.slice().reverse().map(a=>`<div class="card"><b>№${a.rid}: ${fmt(a.o)} → ${fmt(a.n)}</b><br><small>${E(a.by)} · ${E(a.at)}</small></div>`).join(''):'<div class="card"><p>Журнал бос. Құнды өзгертсеңіз, жазба осында пайда болады.</p></div>'):'');
+ M.innerHTML=`<h2 style="margin-top:6px">Профиль</h2><div class="card"><h3>${E(U.name)}</h3><p>${E(U.email)}<br>${E(U.phone)}</p><p><span class="chip">${RN[rl]}</span></p><small>Сессия ${new Date(U.exp).toLocaleString('ru-RU')} дейін жарамды.</small></div>
+ <form class="card" id="pf"><h3>Парольді өзгерту</h3><label for="op">Ескі пароль</label><input id="op" type="password" autocomplete="current-password"><label for="np">Жаңа пароль (8+ таңба, әріп және сан)</label><input id="np" type="password" autocomplete="new-password"><div class="msg" id="pm" role="status"></div><button class="btn w">Өзгерту</button></form>
+ <button class="btn o w inst" data-a="inst" hidden>Қолданбаны орнату</button><div class="row"><button class="btn o w" data-a="out">Шығу</button></div>`;showInst()}
+$('#svc').innerHTML=SV.map(s=>`<div class="card"><h3>${s[0]}</h3><p>${s[1]}</p><span class="price">${s[2]} ₸ бастап</span><div class="row"><button class="btn o sm" data-q="«${s[0]}» қызметі туралы айтып беріңіз">ИИ-дан сұрау</button></div></div>`).join('');
+async function patch(id,k,val,btn,ok){btn.disabled=true;try{await api(`repairs/${id}/${k}`,'PATCH',k==='cost'?{cost:val}:{status:val});await load();paint();toast(ok,'g')}catch(e){toast(e.message,'e');btn.disabled=false}}
+// ИИ чат
+function bub(r,t){const d=document.createElement('div');d.className='m '+r;d.textContent=t;$('#log').append(d);d.scrollIntoView({block:'end'});return d}
+async function ask(q){q=q.trim();if(!q)return;if(location.hash!=='#ai')location.hash='#ai';bub('u',q);CH.push({role:'user',content:q});const w=bub('a','…');
+ try{const r=await api('chat','POST',{messages:CH.slice(-10)});w.textContent=r.reply;CH.push({role:'assistant',content:r.reply})}catch(e){w.textContent=e.message;CH.pop()}w.scrollIntoView({block:'end'})}
+bub('a','Сәлем! Мен AutoGuard ИИ көмекшісімін. Қызметтер, бағалар, жұмыс уақыты немесе жөндеу мәртебесі туралы сұраңыз.');
+$('#cf').onsubmit=e=>{e.preventDefault();const q=$('#cin').value;$('#cin').value='';ask(q)};
+// әрекеттер
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-q],[data-d],[data-m]');if(!t)return;const a=t.dataset.a;
+ if(t.dataset.q)return ask(t.dataset.q);
+ if(t.dataset.d!==undefined){const d=DEMO[t.dataset.d];$('#em').value=d[0];$('#pw').value=d[1];$('#am').textContent='';return}
+ if(t.closest('#tabs')&&t.dataset.m)return setMode(t.dataset.m);
+ if(a==='login'||a==='reg'||a==='forgot')openAuth(a);else if(a==='close')$('#auth').close();else if(a==='me')location.hash='#me';else if(a==='out')logout();
+ else if(a==='eye'){const i=$('#'+t.dataset.t),h=i.type==='password';i.type=h?'text':'password';t.textContent=h?'Жасыру':'Көрсету'}
+ else if(a==='refresh'){t.disabled=true;load().then(()=>{paint();toast('Жаңартылды','g')}).catch(x=>{toast(x.message,'e');t.disabled=false})}
+ else if(a==='st')patch(t.dataset.id,'status',$('#s'+t.dataset.id).value,t,'Мәртебе сақталды.');
+ else if(a==='cost'){const x=$('#c'+t.dataset.id).value,v=Number(x);if(x===''||!isFinite(v)||v<0)return toast('Құн теріс емес сан болуы керек.','e');patch(t.dataset.id,'cost',v,t,'Құн өзгертілді, журналға жазылды.')}
+ else if(a==='inst'&&dp){dp.prompt();dp.userChoice.then(()=>{dp=null;showInst()})}});
+document.addEventListener('submit',async e=>{if(e.target.id!=='pf')return;e.preventDefault();const P=$('#pm'),s=(t,k)=>{P.textContent=t;P.className='msg '+k},n=$('#np').value,er=pwErr(n);if(er)return s(er,'e');
+ try{await api('password','POST',{old:$('#op').value,password:n});$('#op').value=$('#np').value='';s('Пароль өзгертілді.','g')}catch(x){s(x.message,'e')}});
+$('#sf').onsubmit=async e=>{e.preventDefault();const v=$('#mail').value.trim(),s=$('#sm');if(!mailOk(v)){s.textContent='E-mail дұрыс емес.';s.className='msg e';return}
+ try{await api('subscribe','POST',{email:v});s.textContent='Жазылдыңыз. Рахмет!';s.className='msg g';$('#mail').value=''}catch(x){s.textContent=x.message;s.className='msg e'}};
+$('#auth').addEventListener('click',e=>{if(e.target===$('#auth'))$('#auth').close()});
+addEventListener('offline',()=>toast('Интернет жоқ','e'));addEventListener('online',()=>toast('Байланыс қалпына келді','g'));
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;showInst()});
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+route();paint();boot();
+</script></body></html>
