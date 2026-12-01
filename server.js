@@ -56,10 +56,15 @@ async function chat(u,msgs){
 Пайдаланушы: ${u?`${u.name}, рөлі: ${u.role}`:'қонақ (кірмеген)'}.
 ${u?'Қолжетімді жөндеулер (JSON): '+JSON.stringify(rp.map(({id,client,car,work,status,cost})=>({id,client:u.role==='client'?undefined:client,car,work,status,cost}))):'Жөндеу мәліметтерін көрсету үшін жүйеге кіруді ұсын.'}`;
  if(BASE){
-  try{const r=await fetch(BASE.replace(/\/$/,'')+'/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+AKEY,'content-type':'application/json'},body:JSON.stringify({model:process.env.AI_MODEL,max_tokens:700,messages:[{role:'system',content:sys},...m]})});
-   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(r.status+' '+JSON.stringify(j).slice(0,300));
-   return String(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content||'').trim()||fallback(m[m.length-1].content,u,rp)}
-  catch(e){console.error('AI error:',e.message);return fallback(m[m.length-1].content,u,rp)}}
+  const models=[process.env.AI_MODEL,process.env.AI_MODEL2].filter(Boolean),last=m[m.length-1].content,wait=()=>new Promise(z=>setTimeout(z,1500));
+  for(const md of models)for(let t=0;t<2;t++){
+   try{const r=await fetch(BASE.replace(/\/$/,'')+'/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+AKEY,'content-type':'application/json'},body:JSON.stringify({model:md,max_tokens:700,messages:[{role:'system',content:sys},...m]})});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok){const x=String(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content||'').trim();if(x)return x;break}
+    console.error('AI error ('+md+'):',r.status,JSON.stringify(j).slice(0,200));
+    if(![429,500,502,503,504].includes(r.status))break;await wait()}
+   catch(e){console.error('AI error:',e.message);await wait()}}
+  return fallback(last,u,rp)}
  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'x-api-key':KEY2,'anthropic-version':'2023-06-01','content-type':'application/json'},body:JSON.stringify({model:MODEL,max_tokens:600,system:sys,messages:m})});
  const j=await r.json().catch(()=>({}));if(!r.ok){console.error('AI error',r.status,j&&j.error);fail(502,'ИИ уақытша қолжетімсіз, кейінірек қайталаңыз')}
  return (j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('').trim()||'Жауап табылмады.'}
